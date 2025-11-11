@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .link a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .link a:hover {
+            text-decoration: underline;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #c62828;
+        }
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2e7d32;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Ro'yxatdan o'tish</h2>
+
+    <div id="errorMessage" class="error" style="display: none;"></div>
+    <div id="successMessage" class="success" style="display: none;"></div>
+
+    <form method="POST" action="register" onsubmit="return validateForm()">
+        <div class="form-group">
+            <label for="firstName">Ism</label>
+            <input type="text" id="firstName" name="firstName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="lastName">Familiya</label>
+            <input type="text" id="lastName" name="lastName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="username">Foydalanuvchi nomi</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Parol</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="repassword">Parolni takrorlang</label>
+            <input type="password" id="repassword" name="repassword" required>
+        </div>
+
+        <button type="submit">Ro'yxatdan o'tish</button>
+    </form>
+
+    <div class="link">
+        <p>Hisobingiz bormi? <a href="login.html">Tizimga kiring</a></p>
+    </div>
+</div>
+
+<script>
+    function validateForm() {
+        const password = document.getElementById('password').value;
+        const repassword = document.getElementById('repassword').value;
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+
+        errorMessage.style.display = 'none';
+        successMessage.style.display = 'none';
+
+        if (password !== repassword) {
+            errorMessage.textContent = 'Parollar mos kelmadi!';
+            errorMessage.style.display = 'block';
+            return false;
+        }
+
+        if (password.length < 6) {
+            errorMessage.textContent = 'Parol kamida 6 ta belgidan iborat bo\'lishi kerak!';
+            errorMessage.style.display = 'block';
+            return false;
+        }
+
+        return true;
+    }
+
+    document.getElementById('repassword').addEventListener('input', function() {
+        const password = document.getElementById('password').value;
+        const repassword = this.value;
+        const errorMessage = document.getElementById('errorMessage');
+
+        if (repassword && password !== repassword) {
+            errorMessage.textContent = 'Parollar mos kelmadi!';
+            errorMessage.style.display = 'block';
+        } else {
+            errorMessage.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>

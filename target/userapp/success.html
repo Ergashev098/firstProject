@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muvaffaqiyatli Ro'yxatdan o'tish</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .success-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 50px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 1s ease-in-out;
+        }
+        
+        .success-icon::before {
+            content: '✓';
+            font-size: 50px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        
+        .success-title {
+            color: #2e7d32;
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .success-message {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .user-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .user-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            animation: confetti-fall 5s linear infinite;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(1000px) rotate(360deg); opacity: 0; }
+        }
+        
+        .welcome-text {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .sub-text {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <!-- Confetti effect -->
+        <div class="confetti" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="confetti" style="left: 20%; animation-delay: 0.5s;"></div>
+        <div class="confetti" style="left: 30%; animation-delay: 1s;"></div>
+        <div class="confetti" style="left: 40%; animation-delay: 1.5s;"></div>
+        <div class="confetti" style="left: 50%; animation-delay: 2s;"></div>
+        <div class="confetti" style="left: 60%; animation-delay: 2.5s;"></div>
+        <div class="confetti" style="left: 70%; animation-delay: 3s;"></div>
+        <div class="confetti" style="left: 80%; animation-delay: 3.5s;"></div>
+        <div class="confetti" style="left: 90%; animation-delay: 4s;"></div>
+        
+        <div class="success-icon"></div>
+        
+        <h1 class="success-title">Tabriklaymiz!</h1>
+        <p class="welcome-text">Ro'yxatdan muvaffaqiyatli o'tdingiz</p>
+        <p class="sub-text">Endi tizimning barcha imkoniyatlaridan foydalanishingiz mumkin</p>
+        
+        <div class="user-card">
+            <h3 style="color: #2e7d32; margin-bottom: 20px; text-align: center;">📋 Sizning ma'lumotlaringiz</h3>
+            <div class="user-info">
+                <div class="info-item">
+                    <span class="info-label">👤 Ism</span>
+                    <span class="info-value" id="firstName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">👥 Familiya</span>
+                    <span class="info-value" id="lastName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">🔑 Username</span>
+                    <span class="info-value" id="username">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">📧 Email</span>
+                    <span class="info-value" id="email">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">🆔 ID raqam</span>
+                    <span class="info-value" id="userId">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">📅 Ro'yxatdan o'tish vaqti</span>
+                    <span class="info-value" id="registerTime">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="btn-group">
+            <a href="login.html" class="btn btn-primary">🚀 Tizimga kirish</a>
+            <a href="register.html" class="btn btn-secondary">➕ Yangi hisob</a>
+        </div>
+        
+        <p style="margin-top: 20px; color: #888; font-size: 14px;">
+            ✅ Hisobingiz muvaffaqiyatli yaratildi va tizimga kirish uchun tayyor
+        </p>
+    </div>
+
+    <script>
+        // URL parametrlaridan ma'lumotlarni olish
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Ma'lumotlarni HTML ga joylash
+        document.getElementById('firstName').textContent = urlParams.get('firstName') || 'Ma\'lumot yo\'q';
+        document.getElementById('lastName').textContent = urlParams.get('lastName') || 'Ma\'lumot yo\'q';
+        document.getElementById('username').textContent = urlParams.get('username') || 'Ma\'lumot yo\'q';
+        document.getElementById('email').textContent = urlParams.get('email') || 'Ma\'lumot yo\'q';
+        document.getElementById('userId').textContent = urlParams.get('userId') || 'Ma\'lumot yo\'q';
+        
+        // Joriy vaqtni ko'rsatish
+        const now = new Date();
+        document.getElementById('registerTime').textContent = now.toLocaleString('uz-UZ');
+        
+        // Confetti effektini yaratish
+        function createConfetti() {
+            const container = document.querySelector('.success-container');
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.background = getRandomColor();
+                container.appendChild(confetti);
+            }
+        }
+        
+        function getRandomColor() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Sahifa yuklanganda confetti effektini ishga tushirish
+        window.onload = function() {
+            createConfetti();
+        };
+    </script>
+</body>
+</html>

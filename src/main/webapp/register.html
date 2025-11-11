@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-20px, -20px) rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        label::after {
+            content: ' *';
+            color: #e74c3c;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        input:valid {
+            border-color: #2ecc71;
+        }
+
+        input:invalid:not(:focus):not(:placeholder-shown) {
+            border-color: #e74c3c;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: #e1e5e9;
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .password-weak .password-strength-bar {
+            background: #e74c3c;
+            width: 33%;
+        }
+
+        .password-medium .password-strength-bar {
+            background: #f39c12;
+            width: 66%;
+        }
+
+        .password-strong .password-strength-bar {
+            background: #2ecc71;
+            width: 100%;
+        }
+
+        .password-requirements {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+
+        .requirement::before {
+            content: '❌';
+            margin-right: 5px;
+            font-size: 10px;
+        }
+
+        .requirement.met::before {
+            content: '✅';
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c0392b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .error::before {
+            content: '⚠️';
+            font-size: 18px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #229954;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success::before {
+            content: '✅';
+            font-size: 18px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .terms {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+
+        .terms a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .container {
+                margin: 10px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>👤 Ro'yxatdan o'tish</h1>
+        <p>Yangi hisob yarating va tizimga kirish imkoniyatiga ega bo'ling</p>
+    </div>
+
+    <div class="form-container">
+        <!-- Xato/Success xabarlari -->
+        <div id="messageContainer"></div>
+
+        <form method="POST" action="register" onsubmit="return validateForm()" id="registerForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">Ism</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Ismingizni kiriting" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Familiya</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Familiyangizni kiriting" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Foydalanuvchi nomi</label>
+                <input type="text" id="username" name="username" placeholder="Foydalanuvchi nomingiz" required>
+                <div class="password-requirements">
+                    <div class="requirement" id="usernameLength">Kamida 3 ta belgi</div>
+                    <div class="requirement" id="usernameAvailable">Foydalanuvchi nomi mavjudligi</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Elektron pochta</label>
+                <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                <div class="password-requirements">
+                    <div class="requirement" id="emailValid">To'g'ri email format</div>
+                    <div class="requirement" id="emailAvailable">Email mavjudligi</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Parol</label>
+                    <input type="password" id="password" name="password" placeholder="Kuchli parol yarating" required>
+                    <div class="password-strength">
+                        <div class="password-strength-bar"></div>
+                    </div>
+                    <div class="password-requirements">
+                        <div class="requirement" id="lengthReq">Kamida 6 ta belgi</div>
+                        <div class="requirement" id="numberReq">Kamida 1 ta raqam</div>
+                        <div class="requirement" id="letterReq">Kamida 1 ta harf</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="repassword">Parolni takrorlang</label>
+                    <input type="password" id="repassword" name="repassword" placeholder="Parolni takrorlang" required>
+                    <div class="password-requirements">
+                        <div class="requirement" id="matchReq">Parollar mos kelishi</div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">
+                <span>🚀 Ro'yxatdan o'tish</span>
+            </button>
+        </form>
+
+        <div class="terms">
+            Ro'yxatdan o'tish orqali siz <a href="#">foydalanish shartlari</a> va
+            <a href="#">maxfiylik siyosati</a>ga rozilik bildirasiz
+        </div>
+
+        <div class="login-link">
+            <p>Allaqachon hisobingiz bormi? <a href="login.html">Tizimga kiring</a></p>
+        </div>
+
+        <div class="form-footer">
+            <p>💫 Tez va xavfsiz ro'yxatdan o'tish</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // URL dan xato parametrini olish
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get('error');
+    const success = urlParams.get('success');
+
+    // Xato yoki success xabarini ko'rsatish
+    const messageContainer = document.getElementById('messageContainer');
+
+    if (error) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error';
+        errorDiv.textContent = decodeURIComponent(error);
+        messageContainer.appendChild(errorDiv);
+    }
+
+    if (success) {
+        const successDiv = document.createElement('div');
+        successDiv.className = 'success';
+        successDiv.textContent = decodeURIComponent(success);
+        messageContainer.appendChild(successDiv);
+    }
+
+    // Parol kuchini tekshirish
+    document.getElementById('password').addEventListener('input', function() {
+        const password = this.value;
+        const strengthBar = document.querySelector('.password-strength-bar');
+        const container = this.parentElement;
+
+        // Parol talablarini tekshirish
+        const hasMinLength = password.length >= 6;
+        const hasNumber = /\d/.test(password);
+        const hasLetter = /[a-zA-Z]/.test(password);
+
+        // Talabalarni yangilash
+        document.getElementById('lengthReq').className = hasMinLength ? 'requirement met' : 'requirement';
+        document.getElementById('numberReq').className = hasNumber ? 'requirement met' : 'requirement';
+        document.getElementById('letterReq').className = hasLetter ? 'requirement met' : 'requirement';
+
+        // Parol kuchini hisoblash
+        let strength = 0;
+        if (hasMinLength) strength++;
+        if (hasNumber) strength++;
+        if (hasLetter) strength++;
+
+        // Kuch darajasini ko'rsatish
+        container.classList.remove('password-weak', 'password-medium', 'password-strong');
+        if (strength === 1) {
+            container.classList.add('password-weak');
+        } else if (strength === 2) {
+            container.classList.add('password-medium');
+        } else if (strength === 3) {
+            container.classList.add('password-strong');
+        }
+    });
+
+    // Parol mosligini tekshirish
+    document.getElementById('repassword').addEventListener('input', function() {
+        const password = document.getElementById('password').value;
+        const repassword = this.value;
+        const matchReq = document.getElementById('matchReq');
+
+        if (repassword) {
+            matchReq.className = password === repassword ? 'requirement met' : 'requirement';
+        } else {
+            matchReq.className = 'requirement';
+        }
+    });
+
+    // Username uzunligini tekshirish
+    document.getElementById('username').addEventListener('input', function() {
+        const username = this.value;
+        const lengthReq = document.getElementById('usernameLength');
+
+        lengthReq.className = username.length >= 3 ? 'requirement met' : 'requirement';
+    });
+
+    // Email formatini tekshirish
+    document.getElementById('email').addEventListener('input', function() {
+        const email = this.value;
+        const emailValid = document.getElementById('emailValid');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        emailValid.className = emailRegex.test(email) ? 'requirement met' : 'requirement';
+    });
+
+    // Formani validatsiya qilish
+    function validateForm() {
+        const password = document.getElementById('password').value;
+        const repassword = document.getElementById('repassword').value;
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+
+        // Xabarlarni tozalash
+        messageContainer.innerHTML = '';
+
+        // Parol mosligini tekshirish
+        if (password !== repassword) {
+            showError('Parollar mos kelmadi!');
+            return false;
+        }
+
+        // Parol uzunligini tekshirish
+        if (password.length < 6) {
+            showError('Parol kamida 6 ta belgidan iborat bo\'lishi kerak!');
+            return false;
+        }
+
+        // Username uzunligini tekshirish
+        if (username.length < 3) {
+            showError('Foydalanuvchi nomi kamida 3 ta belgidan iborat bo\'lishi kerak!');
+            return false;
+        }
+
+        // Email formatini tekshirish
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showError('Iltimos, to\'g\'ri email manzilini kiriting!');
+            return false;
+        }
+
+        return true;
+    }
+
+    function showError(message) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error';
+        errorDiv.textContent = message;
+        messageContainer.appendChild(errorDiv);
+
+        // Xabarni avtomatik olib tashlash
+        setTimeout(() => {
+            errorDiv.remove();
+        }, 5000);
+    }
+
+    // Input larni real-time validatsiya
+    const inputs = document.querySelectorAll('input[required]');
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.style.borderColor = '#e74c3c';
+            } else {
+                this.style.borderColor = '#2ecc71';
+            }
+        });
+    });
+</script>
+</body>
+</html>
